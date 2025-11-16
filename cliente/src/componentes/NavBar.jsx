@@ -19,9 +19,7 @@ const NavBar =({login, logOut})=>{
                         <li className="nav-item">
                             <Link to={"/destinos/nuevo"} className="nav-link" aria-current="page" href="#">Agregar Destino</Link>
                         </li>
-                        <li className="nav-item">
-                            <Link onClick={logOut} className="nav-link" aria-current="page" href="#">Cerrar Sesión</Link>
-                        </li>
+                        <button onClick={logOut} type="button" className="btn" data-bs-toggle="button">Cerrar Sesión</button>
                     </ul>
 
                 </div>

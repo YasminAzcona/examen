@@ -31,7 +31,7 @@ const modeloDestinos = mongoose.Schema({
     },
     autor:{
     type: mongoose.Schema.Types.ObjectId,
-    ref: "Usuario",
+    ref: "usuario",
     required: [true, "Agrega un autor"]
     },
     opinion: [opinionSchema]

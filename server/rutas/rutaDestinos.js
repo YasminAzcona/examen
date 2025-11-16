@@ -11,11 +11,11 @@ rutaDestinos.post("/nuevo", validarToken, controladorDestinos.createOne)
 
 rutaDestinos.get("/:id", validarToken, controladorDestinos.getOne)
 
-rutaDestinos.delete("/eliminar/:id", validarToken, controladorDestinos.deleteOne)
+rutaDestinos.delete("/:id", validarToken, controladorDestinos.deleteOne)
 
 rutaDestinos.put("/actualizar/:id", validarToken, controladorDestinos.updateOne)
 
-rutaDestinos.put("/opinion/:id", validarToken, controladorDestinos.agregarOpinion)
+rutaDestinos.post("/opiniones/:id", validarToken, controladorDestinos.agregarOpinion)
 
 
 export default rutaDestinos; 

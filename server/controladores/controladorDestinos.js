@@ -3,14 +3,15 @@ import { Opinion } from "../modelos/modeloOpiniones.js";
 
 
 const controladorDestinos={
-    getAll : async (req, res)=>{
-        try{
-            const destinos = await Destinos.find().populate("autor", "primerNombre apellido email" );
-           return res.status(200).json(destinos)}
-        catch (e){
-        return res.status(400).json(e)
-        }
-    },
+    getAll: async (req, res) => {
+    try {
+        const destinos = await Destinos.find().populate("autor", "primerNombre apellido email");
+        return res.status(200).json(destinos);
+    } catch (e) {
+        return res.status(500).json({ error: e.message || "Error desconocido en getAll" });
+    }
+},
+
     createOne : async (req, res)=>{
         const {lugar, descripcion, tips, epoca, costo}  = req.body;
         const nuevoArray = {lugar, descripcion, tips, epoca, costo} ;
@@ -50,7 +51,7 @@ const controladorDestinos={
             if(!borrarDestino){
                 return res.status(404).json({message: "No se encontro "})
             }
-            res.status(201).json({message: "La canción fue borrada con éxito"})
+            res.status(201).json({message: "El destino fue borrado con éxito"})
         }catch(e){
             res.status(400).json(e)
         }
@@ -94,18 +95,22 @@ const controladorDestinos={
         }
     },
     agregarOpinion : async (req,res) => {
-        const {opinion } = req.body;
+        const { opinion } = req.body;
         const id = req.params.id;
-        try{
-            const guardarOpinion = await Opinion.create({opinion})
-            const Actualizar = await Destinos.findByIdAndUpdate(id, {$push: {opinions: guardarOpinion}}, {new:true});
-            return res.status(200).json(Actualizar);
-        }catch(e){
-            console.log(e)
-            return res.status(400).json(e);
-        }
 
-    }
+        try {
+            const guardarOpinion = await Opinion.create({
+                opinion, autor: req.infoUsuario.id
+            });
+
+            const destinoActualizado = await Destinos.findByIdAndUpdate( id, { $push: { opinion: guardarOpinion._id } },{ new: true })
+
+                return res.status(200).json(destinoActualizado);
+
+            } catch (e) {
+                console.log(e);
+                return res.status(400).json(e);
+            }}
 }
 
 

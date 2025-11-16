@@ -11,6 +11,7 @@ import UnDestino from './views/UnDestino.jsx'
 import AgregarDestinos from './views/AgregarDestinos.jsx'
 import ActualizarDestinos from './views/ActualizarDestinos.jsx'
 import DestinosAPI from './views/DestinosAPI.jsx'
+import AgregarOpinion from './views/AgregarOpinion.jsx'
 
 function App() {
   const [listaDeDestinos, setListaDeDestinos]= useState([]);
@@ -30,14 +31,11 @@ function App() {
     
       
         <NavBar login ={login} logOut={logOut}/>  
-       
-
-      {login && <h1 className="text-center">Bienvenido {me.primerNombre}!</h1>}
 
 
       <Routes>
         <Route path="*" element={<NoFound/>}/>
-        <Route path="/" element= {<h2 className='text-center'>Home</h2>}/>
+        <Route path="/" element={<h1 className="text-center">Bienvenido {me.primerNombre}!</h1>} />
 
         <Route path="/login" element={<Login login={login} setLogin={setLogin}/> } />
         <Route path="/registro" element={<Registro login={login} setLogin={setLogin} /> } />
@@ -47,7 +45,7 @@ function App() {
         <Route path="/destinos/nuevo" element={<AgregarDestinos listaDeDestinos={listaDeDestinos} setListaDeDestinos={setListaDeDestinos} logOut={logOut} login={login} me={me}/> } />
         <Route path="/destinos/actualizar/:id" element={<ActualizarDestinos listaDeDestinos={listaDeDestinos} setListaDeDestinos={setListaDeDestinos} logOut={logOut} setLogin={setLogin}/> } />
         
-        
+        <Route path="/destinos/opiniones/:id" element={<AgregarOpinion listaDeDestinos={listaDeDestinos} setListaDeDestinos={setListaDeDestinos} logOut={logOut} login={login} setLogin={setLogin}/> } />
         
 
         

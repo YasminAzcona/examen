@@ -1,12 +1,12 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
 import axios from "axios"
 
 
 const AgregarDestinos=({listaDeDestinos, setListaDeDestinos, logOut, login, me})=>{
     const [data, setData]= useState({lugar:"", descripcion:"", tips: "", epoca: "", costo: "", autor: {}})
     const [errors, setErrors]= useState({})
-
+    const {id} = useParams();
     const navegar = useNavigate();
 
     const actualizarEstado= (e)=>{
@@ -15,7 +15,7 @@ const AgregarDestinos=({listaDeDestinos, setListaDeDestinos, logOut, login, me})
 
     const agregarDestinos= (e)=>{
         e.preventDefault();
-        const URL = "http://localhost:8080/api/destinos/nuevo"
+        const URL = `http://localhost:8080/api/destinos/nuevo`
         axios.post(URL, data, {headers : {token_usuario : localStorage.getItem("token")}}).then(
             response=> {
                 setListaDeDestinos([...listaDeDestinos, response.data])
@@ -27,7 +27,8 @@ const AgregarDestinos=({listaDeDestinos, setListaDeDestinos, logOut, login, me})
             setErrors(e.response?.data?.errors)
             if(!login){
                 logOut()}
-        },[login])}
+        },[login]
+    )}
 
 
     const validarFormulario = () => {
@@ -90,7 +91,7 @@ const AgregarDestinos=({listaDeDestinos, setListaDeDestinos, logOut, login, me})
 
                 </div>
 
-                <button className="btn btn-success">Agregar Foro</button>
+                <button className="btn btn-success">Agregar Destino</button>
             </form>
         </div>
         </>

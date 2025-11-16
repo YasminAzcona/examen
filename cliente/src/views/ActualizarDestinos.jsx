@@ -64,26 +64,55 @@ const ActualizarDestinos= ({listaDeDestinos, setListaDeDestinos, logOut, setLogi
         <h2 className="text-center">Edita tu Destino!</h2>
         <div className="d-flex justify-content-center">
         <form className="row w-50" onSubmit={(e)=>actualizarDestinos(e)}>
-            <div className="mb-3">
-                <label htmlFor="lugar">Título:</label>
-                <input type="text" name="lugar" id="lugar" value={data.lugar} onChange={(e)=>{actualizarEstado(e)}} className="form-control form-control-lg" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg" />
-                {errors?.lugar && <p style={{color : "red"}}>{errors.lugar}</p>}
-            </div>
+                <div className="mb-3 ">
 
-            <div className="mb-3">
-                <label htmlFor="descripcion">Descripción:</label>
-                <input type="text" name="descripcion" id="descripcion" value={data.descripcion} onChange={(e)=>{actualizarEstado(e)}} className="form-control form-control-lg" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg" />
-                {errors?.descripcion && <p style={{color : "red"}}>{errors.descripcion}</p>}
+                    <label  htmlFor="lugar">Lugar:</label>
+                    <input type="text"name="lugar" id="lugar" value={data.lugar} onChange={(e)=>{actualizarEstado(e)}} className="form-control form-control-lg" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg" />
+                    {errors?.lugar && <p style={{color : "red"}}>{errors.lugar}</p>}
+                
+                </div>
 
-            </div>
+               
+                <div className="mb-3 ">
 
-            <div className="mb-3">
-                <label htmlFor="categoria">Categoría/Tema:</label>
-                <input type="text" name="categoria" id="categoria" value={data.categoria} onChange={(e)=>{actualizarEstado(e)}} className="form-control form-control-lg" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg" />
-                {errors?.categoria && <p style={{color : "red"}}>{errors.categoria}</p>}
-            </div>
-            <button className="btn btn-success">Actualizar Receta</button>
-        </form>
+                    <label htmlFor="descripcion">Descripción:</label>
+                    <input type="text"name="descripcion" id="descripcion" value={data.descripcion} onChange={(e)=>{actualizarEstado(e)}} className="form-control form-control-lg" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg" />
+                    {errors?.descripcion && <p style={{color : "red"}}>{errors.descripcion}</p>}
+
+                </div>
+
+                <div className="mb-3 ">
+
+                    <label htmlFor="tips">Tips viajeros:</label>
+                    <input type="text"name="tips" id="tips" value={data.tips} onChange={(e)=>{actualizarEstado(e)}} className="form-control form-control-lg" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg" />
+                    {errors?.tips && <p style={{color : "red"}}>{errors.tips}</p>}
+
+                </div>
+                
+                <div className="mb-3 ">
+
+                    <label htmlFor="tips">Mejor época para visitar:</label>
+                    <select name="epoca" value={data.epoca} onChange={actualizarEstado} className="form-select form-select-lg mb-3" aria-label="Large select example">
+                        <option value="">Seleccioná una época</option>
+                        <option value="Todo el año">Todo el año</option>
+                        <option value="Verano">Verano</option>
+                        <option value="Primavera">Primavera</option>
+                        <option value="Otoño">Otoño</option>
+                        <option value="Invierno">Invierno</option>
+                    </select>
+                    {errors?.epoca && <p style={{color : "red"}}>{errors.epoca}</p>}
+                </div>
+
+                <div className="mb-3 ">
+
+                    <label htmlFor="costo">Costo Promedio:</label>
+                    <input type="number"name="costo" id="costo" value={data.costo} onChange={(e)=>{actualizarEstado(e)}} className="form-control form-control-lg" aria-label="Sizing example input" aria-describedby="inputGroup-sizing-lg" />
+                    {errors?.costo && <p style={{color : "red"}}>{errors.costo}</p>}
+
+                </div>
+
+                <button className="btn btn-success">Actualizar</button>
+            </form>
         </div>
         
         </>
